@@ -4,6 +4,9 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net9.0-windows</TargetFramework>
     <RootNamespace>Irvuewin</RootNamespace>
+    <AssemblyName>Wallflow</AssemblyName>
+    <Product>Wallflow</Product>
+    <AssemblyTitle>Wallflow</AssemblyTitle>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>

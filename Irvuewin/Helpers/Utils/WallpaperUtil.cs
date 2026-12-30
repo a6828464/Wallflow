@@ -244,28 +244,50 @@ namespace Irvuewin.Helpers.Utils
                 var imageName = photo.Id + fileExtension;
                 var localImagePath = Path.Combine(dir, imageName);
                 if (File.Exists(localImagePath)) return localImagePath;
-                // Fetch from web
+                // Fetch from web. Direct images.unsplash.com by default; if an image proxy is
+                // configured it is tried first and the direct URL is kept as a fallback.
                 using HttpClient httpClient = new();
-                var uriString = photo.Urls.Raw?.ToString();
-                // Use cloudflare proxy to avoid 443 errors
-                uriString = uriString?.Replace(IAppConst.OriginImageUrl, IAppConst.ImageProxyUrl);
-
-                try
+                var imageUrl = photo.Urls.Raw?.ToString() ?? photo.Urls.Full?.ToString() ?? photo.Urls.Regular?.ToString();
+                var candidates = EndpointConfig.GetImageUrlCandidates(imageUrl);
+                if (candidates.Count == 0)
                 {
-                    await using var imageStream = await httpClient.GetStreamAsync(uriString);
-                    await using var fileStream = File.Create(localImagePath);
-                    await imageStream.CopyToAsync(fileStream);
-                    path = localImagePath;
-                    // unsplash api callback
-                    EventBus.PublishTriggerWallpaperDownLoad(photo.Links.DownloadLocation);
-                    // fire LRU wallpaper clean up
-                     _ = PerformLRUCacheCleanUp();
-                }
-                catch (Exception ex)
-                {
-                    Logger.Error(ex, @"Load wallpaper path error: {ExMessage}", ex.Message);
+                    Logger.Error(@"Load wallpaper path error: no image url for photo {PhotoId}", photo.Id);
                     throw new Exception("Load wallpaper path error");
                 }
+
+                foreach (var uriString in candidates)
+                {
+                    var tempPath = localImagePath + ".tmp";
+                    try
+                    {
+                        await using (var imageStream = await httpClient.GetStreamAsync(uriString))
+                        {
+                            await using var fileStream = File.Create(tempPath);
+                            await imageStream.CopyToAsync(fileStream);
+                        }
+                        File.Move(tempPath, localImagePath, true);
+                        // unsplash api callback
+                        EventBus.PublishTriggerWallpaperDownLoad(photo.Links.DownloadLocation);
+                        // fire LRU wallpaper clean up
+                        _ = PerformLRUCacheCleanUp();
+                        return localImagePath;
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Warning(ex, @"Download wallpaper failed from {UriString}: {ExMessage}", uriString, ex.Message);
+                        try
+                        {
+                            if (File.Exists(tempPath)) File.Delete(tempPath);
+                        }
+                        catch (Exception cleanupEx)
+                        {
+                            Logger.Warning(cleanupEx, "Cleanup temp wallpaper file failed: {TempPath}", tempPath);
+                        }
+                    }
+                }
+
+                Logger.Error(@"Load wallpaper path error: all candidate urls failed for photo {PhotoId}", photo.Id);
+                throw new Exception("Load wallpaper path error");
             }
 
             return path;

@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using System.Net.Http.Headers;
 using Irvuewin.Helpers.Events;
 using Irvuewin.Models.Unsplash;
@@ -31,12 +31,21 @@ namespace Irvuewin.Helpers.HTTP
             _httpClient.DefaultRequestHeaders.Accept.Add(
                 new MediaTypeWithQualityHeaderValue("application/json"));
             _httpClient.DefaultRequestHeaders.Add("Accept-Version", "v1");
-            // 注意：因为代理服务器会注入 Authorization 头，此处彻底移除了该逻辑！
         }
 
         public Task<HttpResponseMessage> GetAsync(string url)
         {
-            return _httpClient.GetAsync(url);
+            var accessKey = EndpointConfig.AccessKey;
+            if (string.IsNullOrEmpty(accessKey))
+            {
+                // No key configured: still allow a self-hosted proxy that injects its own key.
+                return _httpClient.GetAsync(url);
+            }
+
+            // Unsplash direct access requires: Authorization: Client-ID <Access Key>
+            var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Client-ID", accessKey);
+            return _httpClient.SendAsync(request);
         }
     }
 
@@ -56,16 +65,19 @@ namespace Irvuewin.Helpers.HTTP
 
         private async Task<T?> GetAsync<T>(string endpoint, string? query = null, bool callback = false)
         {
-            var url = $"{BaseApiUrl}/{endpoint}";
-            if (!string.IsNullOrEmpty(query))
-            {
-                url += $"?{query}";
-            }
+            var url = EndpointConfig.BuildApiUrl(endpoint, query);
 
             try
             {
                 var response = await _client.GetAsync(url);
-                response.EnsureSuccessStatusCode();
+                if (!response.IsSuccessStatusCode)
+                {
+                    if ((int)response.StatusCode is 401 or 403)
+                    {
+                        Logger.Error("Unsplash API returned {StatusCode}. Check that a valid Access Key is configured in Settings -> Network.", (int)response.StatusCode);
+                    }
+                    response.EnsureSuccessStatusCode();
+                }
                 if (callback) return default;
                 var content = await response.Content.ReadAsStringAsync();
                 // TODO  System.Exception: Cannot unmarshal type TypeEnum

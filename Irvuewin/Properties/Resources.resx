@@ -142,7 +142,7 @@
     <value>{0} Minutes</value>
   </data>
   <data name="Settings_AboutContent" xml:space="preserve">
-    <value>An Irvue like application for Windows...</value>
+    <value>Wallflow — an Unsplash wallpaper app for Windows...</value>
   </data>
   <data name="Settings_Browse" xml:space="preserve">
     <value>Browse...</value>
@@ -221,6 +221,21 @@
   </data>
   <data name="Settings_SmartFilter" xml:space="preserve">
     <value>Smart Filter:</value>
+  </data>
+  <data name="Settings_Network_Hint" xml:space="preserve">
+    <value>An Unsplash Access Key (free at unsplash.com/developers) is required to load new wallpapers directly. API Base URL defaults to https://api.unsplash.com. Leave Image Proxy URL empty to load images straight from images.unsplash.com; fill it only when you run your own image proxy.</value>
+  </data>
+  <data name="Settings_Network_AccessKey" xml:space="preserve">
+    <value>Access Key:</value>
+  </data>
+  <data name="Settings_Network_ApiBaseUrl" xml:space="preserve">
+    <value>API Base URL:</value>
+  </data>
+  <data name="Settings_Network_ImageProxyUrl" xml:space="preserve">
+    <value>Image Proxy URL:</value>
+  </data>
+  <data name="Settings_Tab_Network" xml:space="preserve">
+    <value>Network</value>
   </data>
   <data name="Settings_Tab_About" xml:space="preserve">
     <value>About</value>
@@ -425,7 +440,7 @@
     <value>Update Available</value>
   </data>
   <data name="UpdateWindow_Subtitle" xml:space="preserve">
-    <value>A new version of Irvuewin is available!</value>
+    <value>A new version of Wallflow is available!</value>
   </data>
   <data name="UpdateWindow_Later" xml:space="preserve">
     <value>Ignore</value>

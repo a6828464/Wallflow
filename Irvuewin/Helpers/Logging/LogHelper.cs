@@ -9,7 +9,7 @@ namespace Irvuewin.Helpers.Logging
         {
             var logPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Irvuewin",
+                "Wallflow",
                 "logs",
                 "log-.txt");
 

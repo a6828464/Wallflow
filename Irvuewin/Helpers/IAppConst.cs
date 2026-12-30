@@ -11,7 +11,7 @@ public interface IAppConst
     static readonly string DefaultWallpaperDownloadDir = GetFolderPath(MyPictures);
 
 
-    const string AppName = "Irvuewin";
+    const string AppName = "Wallflow";
 
     const string WallpaperCacheFolder = "splash";
     const string ChannelCacheFolder = "db";
@@ -36,21 +36,21 @@ public interface IAppConst
     const string FileCacheError = "FileCacheError";
 
     // Urls
-    const string BaseApiUrl = "https://unsplash-api-proxy.wangy325.workers.dev";
+    // Direct Unsplash endpoints are used by default; a custom proxy can be set in Settings -> Network.
+    const string BaseApiUrl = "https://api.unsplash.com";
     const string OriginImageUrl = "https://images.unsplash.com";
-    const string ImageProxyUrl = "https://unsplash-image-proxy.wangy325.workers.dev";
     const string Photos = "photos";
     const string Collections = "collections";
     const string User = "users";
     const string Search = "search";
-    const string Attribution = "?utm_source=MagicPaper&utm_medium=referral";
+    const string Attribution = "?utm_source=Wallflow&utm_medium=referral";
 
     // GitHub
-    const string GitHubRepoUrl = "https://github.com/wangy325/Irvuewin";
-    const string GitHubIssuesUrl = "https://github.com/wangy325/Irvuewin/issues";
-    const string GitHubReleasesUrl = "https://github.com/wangy325/Irvuewin/releases";
-    const string GitHubLatestReleaseApi = "https://api.github.com/repos/wangy325/Irvuewin/releases/latest";
-    const string GitHubLicenseUrl = "https://github.com/wangy325/Irvuewin/blob/main/LICENSE.txt";
+    const string GitHubRepoUrl = "https://github.com/a6828464/Wallflow";
+    const string GitHubIssuesUrl = "https://github.com/a6828464/Wallflow/issues";
+    const string GitHubReleasesUrl = "https://github.com/a6828464/Wallflow/releases";
+    const string GitHubLatestReleaseApi = "https://api.github.com/repos/a6828464/Wallflow/releases/latest";
+    const string GitHubLicenseUrl = "https://github.com/a6828464/Wallflow/blob/main/LICENSE.txt";
 
     // LiteDB
     const string DbPhotoCollection = "photos";

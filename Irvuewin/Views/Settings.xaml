@@ -384,6 +384,69 @@
                 </Grid>
             </TabItem>
 
+            <TabItem Header="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_Tab_Network]}"
+                     helpers:TabItemHelper.IconGeometry="{StaticResource Icon_Link}"
+                     Style="{StaticResource SettingsTabItemStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="Labels" MinWidth="180" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.Resources>
+                        <Style x:Key="NetworkTextBoxStyle" TargetType="TextBox">
+                            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                            <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
+                            <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                            <Setter Property="Padding" Value="5,3" />
+                            <Setter Property="Margin" Value="4" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                        </Style>
+                    </Grid.Resources>
+
+                    <Separator Grid.ColumnSpan="2"
+                               Margin="0, 10"
+                               Style="{StaticResource SeparatorStyle}" />
+
+                    <Label Grid.Row="1" Grid.Column="0"
+                           Content="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_Network_AccessKey]}"
+                           Style="{StaticResource LabelStyle}" />
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                             Style="{StaticResource NetworkTextBoxStyle}"
+                             Text="{Binding UnsplashAccessKey, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                    <Label Grid.Row="2" Grid.Column="0"
+                           Content="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_Network_ApiBaseUrl]}"
+                           Style="{StaticResource LabelStyle}" />
+                    <TextBox Grid.Row="2" Grid.Column="1"
+                             Style="{StaticResource NetworkTextBoxStyle}"
+                             Text="{Binding ApiBaseUrl, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                    <Label Grid.Row="3" Grid.Column="0"
+                           Content="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_Network_ImageProxyUrl]}"
+                           Style="{StaticResource LabelStyle}" />
+                    <TextBox Grid.Row="3" Grid.Column="1"
+                             Style="{StaticResource NetworkTextBoxStyle}"
+                             Text="{Binding ImageProxyUrl, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                               Margin="0, 10, 0, 0"
+                               TextWrapping="Wrap"
+                               FontSize="11"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_Network_Hint]}" />
+                </Grid>
+            </TabItem>
+
             <TabItem Header="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_Tab_About]}"
                      helpers:TabItemHelper.IconGeometry="{StaticResource Icon_About}"
                      Style="{StaticResource SettingsTabItemStyle}">
@@ -432,7 +495,7 @@
                                   Fill="{DynamicResource PrimaryTextBrush}"
                                   Stretch="Uniform" />
                         </Viewbox>
-                        <TextBlock Text="Irvue for Windows"
+                        <TextBlock Text="Wallflow"
                                    FontSize="16" FontWeight="SemiBold"
                                    HorizontalAlignment="Center" Margin="0,6,0,0"
                                    Foreground="{DynamicResource PrimaryTextBrush}" />
@@ -495,7 +558,7 @@
                         <!-- GitHub Repo -->
                         <Button Style="{StaticResource IconLinkButtonStyle}"
                                 Command="{Binding OpenUrlCommand}"
-                                CommandParameter="https://github.com/wangy325/Irvuewin"
+                                CommandParameter="https://github.com/a6828464/Wallflow"
                                 ToolTip="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_About_GitHub]}">
                             <Path Data="{StaticResource Icon_GitHub}" Fill="{DynamicResource PrimaryTextBrush}"
                                   Width="18" Height="18" Stretch="Uniform" />
@@ -503,7 +566,7 @@
                         <!-- Report Issue -->
                         <Button Style="{StaticResource IconLinkButtonStyle}" Margin="8,0,0,0"
                                 Command="{Binding OpenUrlCommand}"
-                                CommandParameter="https://github.com/wangy325/Irvuewin/issues"
+                                CommandParameter="https://github.com/a6828464/Wallflow/issues"
                                 ToolTip="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_About_Issues]}">
                             <Path Data="{StaticResource Icon_Bug}" Fill="{DynamicResource PrimaryTextBrush}"
                                   Width="18" Height="18" Stretch="Uniform" />
@@ -511,7 +574,7 @@
                         <!-- Release Notes -->
                         <Button Style="{StaticResource IconLinkButtonStyle}" Margin="8,0,0,0"
                                 Command="{Binding OpenUrlCommand}"
-                                CommandParameter="https://github.com/wangy325/Irvuewin/releases"
+                                CommandParameter="https://github.com/a6828464/Wallflow/releases"
                                 ToolTip="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_About_Releases]}">
                             <Path Data="{StaticResource Icon_Update}" Fill="{DynamicResource PrimaryTextBrush}"
                                   Width="18" Height="18" Stretch="Uniform" />
@@ -519,7 +582,7 @@
                         <!-- License -->
                         <Button Style="{StaticResource IconLinkButtonStyle}" Margin="8,0,0,0"
                                 Command="{Binding OpenUrlCommand}"
-                                CommandParameter="https://github.com/wangy325/Irvuewin/blob/main/LICENSE.txt"
+                                CommandParameter="https://github.com/a6828464/Wallflow/blob/main/LICENSE.txt"
                                 ToolTip="{Binding Source={x:Static helpers:Localization.Instance}, Path=[Settings_About_License]}">
                             <Path Data="{StaticResource Icon_Document}" Fill="{DynamicResource PrimaryTextBrush}"
                                   Width="18" Height="18" Stretch="Uniform" />

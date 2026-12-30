@@ -13,8 +13,8 @@ namespace Irvuewin.Helpers.Converters
 
             if (string.IsNullOrWhiteSpace(url)) return null;
             
-            // Use cloudflare proxy to avoid 443 errors
-            url = url.Replace(IAppConst.OriginImageUrl, IAppConst.ImageProxyUrl);
+            // Direct images.unsplash.com by default; only rewritten when an image proxy is configured.
+            url = EndpointConfig.ResolveImageUrl(url);
             var decodeWidth = 0;
             if (parameter != null)
             {

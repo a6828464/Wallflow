@@ -103,7 +103,7 @@ namespace Irvuewin.ViewModels
             try
             {
                 using var client = new HttpClient();
-                client.DefaultRequestHeaders.Add("User-Agent", "Irvue-win");
+                client.DefaultRequestHeaders.Add("User-Agent", "Wallflow");
 
                 using var response = await client.GetAsync(exeAsset.browser_download_url, HttpCompletionOption.ResponseHeadersRead);
                 response.EnsureSuccessStatusCode();

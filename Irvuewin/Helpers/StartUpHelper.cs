@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.Win32;
 
 namespace Irvuewin.Helpers;
@@ -9,7 +9,7 @@ namespace Irvuewin.Helpers;
 public static class StartUpHelper
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private static string AppName => Assembly.GetEntryAssembly()?.GetName().Name ?? "Irvuewin";
+    private static string AppName => Assembly.GetEntryAssembly()?.GetName().Name ?? "Wallflow";
 
     public static bool IsStartupEnabled()
     {

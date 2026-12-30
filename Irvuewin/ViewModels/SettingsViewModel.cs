@@ -270,6 +270,53 @@ public class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
+    // ---- Network Page Properties ----
+
+    private string _unsplashAccessKey = Properties.Settings.Default.UnsplashAccessKey ?? "";
+    public string UnsplashAccessKey
+    {
+        get => _unsplashAccessKey;
+        set
+        {
+            var trimmed = (value ?? "").Trim();
+            if (_unsplashAccessKey == trimmed) return;
+            _unsplashAccessKey = trimmed;
+            Properties.Settings.Default.UnsplashAccessKey = _unsplashAccessKey;
+            Properties.Settings.Default.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    private string _apiBaseUrl = Properties.Settings.Default.ApiBaseUrl ?? "";
+    public string ApiBaseUrl
+    {
+        get => _apiBaseUrl;
+        set
+        {
+            var trimmed = (value ?? "").Trim();
+            if (_apiBaseUrl == trimmed) return;
+            _apiBaseUrl = trimmed;
+            Properties.Settings.Default.ApiBaseUrl = _apiBaseUrl;
+            Properties.Settings.Default.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    private string _imageProxyUrl = Properties.Settings.Default.ImageProxyUrl ?? "";
+    public string ImageProxyUrl
+    {
+        get => _imageProxyUrl;
+        set
+        {
+            var trimmed = (value ?? "").Trim();
+            if (_imageProxyUrl == trimmed) return;
+            _imageProxyUrl = trimmed;
+            Properties.Settings.Default.ImageProxyUrl = _imageProxyUrl;
+            Properties.Settings.Default.Save();
+            OnPropertyChanged();
+        }
+    }
+
     private void OnMultiDisplayChecked(string str)
     {
         if (byte.TryParse(str, out var res)) MultiDisplay = res;

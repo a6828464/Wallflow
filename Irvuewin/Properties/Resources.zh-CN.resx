@@ -142,7 +142,7 @@
     <value>{0} 分钟</value>
   </data>
   <data name="Settings_AboutContent" xml:space="preserve">
-    <value>Irvue的Windows版本...</value>
+    <value>Wallflow — Windows 壁纸应用...</value>
   </data>
   <data name="Settings_Browse" xml:space="preserve">
     <value>选择...</value>
@@ -221,6 +221,21 @@
   </data>
   <data name="Settings_SmartFilter" xml:space="preserve">
     <value>智能过滤:</value>
+  </data>
+  <data name="Settings_Network_Hint" xml:space="preserve">
+    <value>直连加载新壁纸需要填写 Unsplash Access Key（可在 unsplash.com/developers 免费申请）。API 地址留空即默认 https://api.unsplash.com；图片代理地址留空即直接从 images.unsplash.com 加载图片，仅当自建了图片代理时才需填写。</value>
+  </data>
+  <data name="Settings_Network_AccessKey" xml:space="preserve">
+    <value>Access Key：</value>
+  </data>
+  <data name="Settings_Network_ApiBaseUrl" xml:space="preserve">
+    <value>API 地址：</value>
+  </data>
+  <data name="Settings_Network_ImageProxyUrl" xml:space="preserve">
+    <value>图片代理地址：</value>
+  </data>
+  <data name="Settings_Tab_Network" xml:space="preserve">
+    <value>网络</value>
   </data>
   <data name="Settings_Tab_About" xml:space="preserve">
     <value>关于</value>
@@ -425,7 +440,7 @@
     <value>发现新版本</value>
   </data>
   <data name="UpdateWindow_Subtitle" xml:space="preserve">
-    <value>Irvuewin 有新版本可供下载！</value>
+    <value>Wallflow 有新版本可供下载！</value>
   </data>
   <data name="UpdateWindow_Later" xml:space="preserve">
     <value>忽略</value>
@@ -477,4 +492,3 @@
   </data>
 
 </root>
-

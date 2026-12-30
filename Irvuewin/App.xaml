@@ -363,7 +363,7 @@
             </ContextMenu>
 
             <tb:TaskbarIcon x:Key="NotifyIcon"
-                            ToolTipText="Irvuewin"
+                            ToolTipText="Wallflow"
                             Visibility="Visible"
                             TrayRightMouseUp="TrayMouseRight_Click">
             </tb:TaskbarIcon>

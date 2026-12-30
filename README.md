@@ -1,12 +1,14 @@
-# Irvue for Windows
+# Wallflow
+
+> Fork of [wangy325/Irvuewin](https://github.com/wangy325/Irvuewin) with direct Unsplash access (no proxy required — set your own Unsplash Access Key in Settings → Network).
 
 <p align="center">
   <img src="./Irvuewin/Icons/tray.ico" alt="Irvue-win Logo" width="128">
 </p>
 
 <p align="center">
-  <a href="https://github.com/wangy325/Irvuewin/releases"><img src="https://img.shields.io/github/v/release/wangy325/Irvuewin?style=flat-square&color=black" alt="Release"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/github/license/wangy325/Irvuewin?style=flat-square&color=orange" alt="License"></a>
+  <a href="https://github.com/a6828464/Wallflow/releases"><img src="https://img.shields.io/github/v/release/wangy325/Irvuewin?style=flat-square&color=black" alt="Release"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/github/license/a6828464/Wallflow?style=flat-square&color=orange" alt="License"></a>
   <img src="https://img.shields.io/badge/Platform-Windows-0078d7?style=flat-square&logo=windows" alt="Platform">
   <img src="https://img.shields.io/badge/Framework-.NET%209.0-512bd4?style=flat-square&logo=dotnet" alt="Framework">
 </p>
