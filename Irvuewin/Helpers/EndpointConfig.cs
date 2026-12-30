@@ -4,20 +4,27 @@ namespace Irvuewin.Helpers;
 
 /// <summary>
 /// Resolves the Unsplash API base URL, access key and image URL at runtime.
-/// The app talks to Unsplash directly by default; a self-hosted proxy can still
-/// be configured from Settings -> Network.
+/// By default the app talks through the Wallflow proxy (wallflow-api / wallflow-img
+/// on shunan.fun) so it works on networks where Unsplash is slow or blocked.
+/// Both endpoints can still be overridden from Settings -> Network.
 /// </summary>
 public static class EndpointConfig
 {
-    public const string DefaultApiBaseUrl = "https://api.unsplash.com";
+    public const string DefaultApiBaseUrl = "https://wallflow-api.shunan.fun";
+    public const string DefaultImageProxyUrl = "https://wallflow-img.shunan.fun";
+    private const string OfficialApiBaseUrl = "https://api.unsplash.com";
 
-    /// <summary>API base URL. Empty setting falls back to the official API host.</summary>
+    /// <summary>API base URL. Empty (or the old official default) uses the Wallflow proxy.</summary>
     public static string ApiBaseUrl
     {
         get
         {
             var url = (Properties.Settings.Default.ApiBaseUrl ?? "").Trim().TrimEnd('/');
-            return string.IsNullOrEmpty(url) ? DefaultApiBaseUrl : url;
+            if (string.IsNullOrEmpty(url) || string.Equals(url, OfficialApiBaseUrl, StringComparison.OrdinalIgnoreCase))
+            {
+                return DefaultApiBaseUrl;
+            }
+            return url;
         }
     }
 
@@ -36,10 +43,19 @@ public static class EndpointConfig
         }
     }
 
-    /// <summary>Optional image proxy. Empty means loading images straight from images.unsplash.com.</summary>
+    /// <summary>Image proxy. Empty uses the Wallflow proxy; "direct"/"off" loads images from images.unsplash.com.</summary>
     public static string ImageProxyUrl
     {
-        get => (Properties.Settings.Default.ImageProxyUrl ?? "").Trim().TrimEnd('/');
+        get
+        {
+            var url = (Properties.Settings.Default.ImageProxyUrl ?? "").Trim().TrimEnd('/');
+            if (string.Equals(url, "direct", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(url, "off", StringComparison.OrdinalIgnoreCase))
+            {
+                return "";
+            }
+            return string.IsNullOrEmpty(url) ? DefaultImageProxyUrl : url;
+        }
     }
 
     public static string BuildApiUrl(string endpoint, string? query = null)

@@ -240,7 +240,7 @@ namespace Irvuewin.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("https://api.unsplash.com")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://wallflow-api.shunan.fun")]
         public string ApiBaseUrl {
             get {
                 return ((string)(this["ApiBaseUrl"]));
@@ -252,7 +252,7 @@ namespace Irvuewin.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://wallflow-img.shunan.fun")]
         public string ImageProxyUrl {
             get {
                 return ((string)(this["ImageProxyUrl"]));

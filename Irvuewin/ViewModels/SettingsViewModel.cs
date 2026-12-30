@@ -287,7 +287,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
-    private string _apiBaseUrl = Properties.Settings.Default.ApiBaseUrl ?? "";
+    private string _apiBaseUrl = NormalizeApiBaseUrl(Properties.Settings.Default.ApiBaseUrl);
     public string ApiBaseUrl
     {
         get => _apiBaseUrl;
@@ -302,7 +302,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
-    private string _imageProxyUrl = Properties.Settings.Default.ImageProxyUrl ?? "";
+    private string _imageProxyUrl = NormalizeImageProxyUrl(Properties.Settings.Default.ImageProxyUrl);
     public string ImageProxyUrl
     {
         get => _imageProxyUrl;
@@ -315,6 +315,23 @@ public class SettingsViewModel : INotifyPropertyChanged
             Properties.Settings.Default.Save();
             OnPropertyChanged();
         }
+    }
+
+    private static string NormalizeApiBaseUrl(string? value)
+    {
+        var trimmed = (value ?? "").Trim();
+        if (string.IsNullOrEmpty(trimmed) ||
+            string.Equals(trimmed.TrimEnd('/'), "https://api.unsplash.com", StringComparison.OrdinalIgnoreCase))
+        {
+            return EndpointConfig.DefaultApiBaseUrl;
+        }
+        return trimmed;
+    }
+
+    private static string NormalizeImageProxyUrl(string? value)
+    {
+        var trimmed = (value ?? "").Trim();
+        return string.IsNullOrEmpty(trimmed) ? EndpointConfig.DefaultImageProxyUrl : trimmed;
     }
 
     private void OnMultiDisplayChecked(string str)

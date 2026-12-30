@@ -57,10 +57,10 @@
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="ApiBaseUrl" Type="System.String" Scope="User">
-      <Value Profile="(Default)">https://api.unsplash.com</Value>
+      <Value Profile="(Default)">https://wallflow-api.shunan.fun</Value>
     </Setting>
     <Setting Name="ImageProxyUrl" Type="System.String" Scope="User">
-      <Value Profile="(Default)" />
+      <Value Profile="(Default)">https://wallflow-img.shunan.fun</Value>
     </Setting>
   </Settings>
 </SettingsFile>

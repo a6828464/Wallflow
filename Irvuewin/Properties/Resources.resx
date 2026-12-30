@@ -223,7 +223,7 @@
     <value>Smart Filter:</value>
   </data>
   <data name="Settings_Network_Hint" xml:space="preserve">
-    <value>An Unsplash Access Key (free at unsplash.com/developers) is required to load new wallpapers directly. API Base URL defaults to https://api.unsplash.com. Leave Image Proxy URL empty to load images straight from images.unsplash.com; fill it only when you run your own image proxy.</value>
+    <value>By default Wallflow uses the built-in proxy (API: https://wallflow-api.shunan.fun, images: https://wallflow-img.shunan.fun), so no proxy app or Access Key is required. Fill in your own Unsplash Access Key to use your own quota via the proxy; set the Image Proxy URL to direct to load images straight from images.unsplash.com.</value>
   </data>
   <data name="Settings_Network_AccessKey" xml:space="preserve">
     <value>Access Key:</value>

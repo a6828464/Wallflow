@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wallflow-proxy",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "wallflow-api.shunan.fun", "custom_domain": true },
+    { "pattern": "wallflow-img.shunan.fun", "custom_domain": true }
+  ]
+}

@@ -1,6 +1,6 @@
 # Wallflow
 
-> 基于 [wangy325/Irvuewin](https://github.com/wangy325/Irvuewin) 修改：默认直连 Unsplash，无需代理；在 设置 → 网络 填写自己的 Unsplash Access Key 即可。
+> 基于 [wangy325/Irvuewin](https://github.com/wangy325/Irvuewin) 修改：默认走 Wallflow 内置代理（wallflow-api.shunan.fun / wallflow-img.shunan.fun），无需开启系统代理即可切换壁纸。可在 设置 → 网络 填写自己的 Unsplash Access Key 使用自己的配额。
 
 <p align="center">
   <img src="./Irvuewin/Icons/tray.ico" alt="Irvue-win Logo" width="128">

@@ -223,7 +223,7 @@
     <value>智能过滤:</value>
   </data>
   <data name="Settings_Network_Hint" xml:space="preserve">
-    <value>直连加载新壁纸需要填写 Unsplash Access Key（可在 unsplash.com/developers 免费申请）。API 地址留空即默认 https://api.unsplash.com；图片代理地址留空即直接从 images.unsplash.com 加载图片，仅当自建了图片代理时才需填写。</value>
+    <value>默认已启用内置代理（API：https://wallflow-api.shunan.fun，图片：https://wallflow-img.shunan.fun），无需开启系统代理或填写 Access Key 即可切换壁纸。填写自己的 Unsplash Access Key 可通过代理使用自己的配额；图片代理地址填 direct 可关闭图片代理、直接从 images.unsplash.com 加载。</value>
   </data>
   <data name="Settings_Network_AccessKey" xml:space="preserve">
     <value>Access Key：</value>

@@ -1,6 +1,6 @@
 # Wallflow
 
-> Fork of [wangy325/Irvuewin](https://github.com/wangy325/Irvuewin) with direct Unsplash access (no proxy required — set your own Unsplash Access Key in Settings → Network).
+> Fork of [wangy325/Irvuewin](https://github.com/wangy325/Irvuewin): uses the built-in Wallflow proxy (wallflow-api.shunan.fun / wallflow-img.shunan.fun) by default, so wallpapers work without a system proxy. Set your own Unsplash Access Key in Settings → Network to use your own quota.
 
 <p align="center">
   <img src="./Irvuewin/Icons/tray.ico" alt="Irvue-win Logo" width="128">
