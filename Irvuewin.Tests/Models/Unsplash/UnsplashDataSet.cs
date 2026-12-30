@@ -1,4 +1,5 @@
 using System.Windows.Documents;
+using Irvuewin.Helpers;
 using Irvuewin.Models.Unsplash;
 
 namespace Irvuewin.Tests.Models.Unsplash;
@@ -10,7 +11,7 @@ namespace Irvuewin.Tests.Models.Unsplash;
 ///</summary>
 public static class UnsplashDataSet
 {
-    public static string BaseUrl = "https://api.unsplash.com";
+    public static string BaseUrl => EndpointConfig.DefaultApiBaseUrl;
     public static string PhotoId = "0RbbLWm6rLk";
     public static string ChannelId = "raoebyzOILQ";
     
